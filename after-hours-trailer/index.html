@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' blob:; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#090b0c">
+  <title>Albemarle | After Hours</title>
+  <meta name="description" content="Nothing to see here. Follow the signal into Albemarle: an interactive late-night encounter from the upcoming indie game.">
+  <link rel="icon" href="/after-hours-trailer/assets/tower.png"><link rel="canonical" href="https://albemarle.online/after-hours-trailer/">
+  <meta property="og:type" content="website"><meta property="og:title" content="Albemarle | After Hours">
+  <meta property="og:description" content="Nothing to see here. Follow the signal."><meta property="og:url" content="https://albemarle.online/after-hours-trailer/">
+  <meta property="og:image" content="https://albemarle.online/after-hours-trailer/assets/kin.jpg"><meta property="og:image:alt" content="Kin in the Albemarle game">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Albemarle_City">
+  <meta name="twitter:title" content="Albemarle | After Hours"><meta name="twitter:description" content="Nothing to see here. Follow the signal.">
+  <meta name="twitter:image" content="https://albemarle.online/after-hours-trailer/assets/kin.jpg">
+  <link rel="preload" href="/after-hours-trailer/assets/bungee.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/after-hours-trailer/assets/fonts/monoton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/after-hours-trailer/assets/fonts/righteous.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/after-hours-trailer/after-hours.css">
+  <script type="module" src="/after-hours-trailer/after-hours.js"></script>
+</head>
+<body data-phase="loading">
+  <main id="scene" aria-label="Albemarle at night"></main>
+  <div class="screen-vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="tracking" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><h1>ALBEMARLE</h1><span>AFTER HOURS</span></div>
+    <nav aria-label="Main">
+      <a href="https://discord.com/invite/NJqwKWfw8" target="_blank" rel="noopener noreferrer">Join the town <i data-lucide="arrow-up-right"></i></a>
+      <div class="sound-control">
+        <button id="sound" class="icon" aria-label="Enable sound" title="Enable sound" aria-pressed="false" aria-describedby="sound-hint"><i data-lucide="volume-x"></i></button>
+        <div id="sound-hint" role="status"><strong id="sound-hint-title">Listen closely.</strong><span id="sound-hint-copy">Sound is part of the game.</span></div>
+      </div>
+      <button id="info-open" class="icon" aria-label="About Albemarle" title="About Albemarle"><i data-lucide="info"></i></button>
+    </nav>
+  </header>
+  <div id="station"><span class="live-dot"></span><span id="station-label">LOCAL TRANSMISSION</span><time>02:17 AM</time></div>
+  <section id="intro" aria-label="After Hours">
+    <div id="title-ident" aria-label="Albemarle: The Game"></div>
+    <h2>AFTER HOURS</h2>
+    <p id="teaser-label">A PLAYABLE TEASER</p>
+    <div class="start-slot">
+      <div id="loading-status" aria-label="Loading game">
+        <div class="loading-heading"><strong>LOADING GAME</strong><output id="load-count" aria-hidden="true">0%</output></div>
+        <div id="load-track" role="progressbar" aria-label="Loading After Hours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p id="load-stage" role="status">Connecting to Albemarle...</p>
+      </div>
+      <button id="begin" aria-labelledby="begin-label" disabled><i data-lucide="chevron-right"></i><strong id="begin-label">PRESS TO START</strong><i data-lucide="chevron-left"></i></button>
+    </div>
+    <p class="title-tagline">Nothing to see here.</p>
+  </section>
+  <aside id="tutorial" role="status" hidden>
+    <div class="tutorial-heading"><i data-lucide="radio"></i><span id="tutorial-step">01 / INTERCEPT THE CALL</span></div>
+    <strong id="tutorial-title">Find the voice.</strong>
+    <p id="tutorial-copy">Drag the red marker left or right. The clearer the voice, the closer you are.</p>
+    <div id="tutorial-controls"><span class="pointer-copy"><kbd>&larr;</kbd><kbd>&rarr;</kbd> or use the arrow keys</span><span class="touch-copy"><i data-lucide="move-horizontal"></i> Slide slowly. Hold when clear.</span></div>
+  </aside>
+  <div id="transmission-ui">
+  <div id="subtitle" role="status" aria-live="polite" hidden><span id="subtitle-original" lang="zh"></span><span id="subtitle-translation" lang="en"></span></div>
+  <section id="receiver" aria-label="Radio receiver" hidden>
+    <div class="receiver-top"><button id="disconnect" class="icon" aria-label="Disconnect signal" title="Disconnect signal"><i data-lucide="power"></i></button><span id="signal-status" role="status">NO CARRIER</span><span id="strength" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="tuning-help" class="icon" aria-label="Show tuning instructions" title="Show tuning instructions" aria-pressed="false"><i data-lucide="circle-help"></i></button></div>
+    <div class="frequency"><output id="frequency" for="tuning">93.40</output><span>FM</span><span id="receiver-carrier" aria-hidden="true"><i data-lucide="radio"></i></span></div>
+    <div class="dial"><div class="dial-ticks" aria-hidden="true"></div><input id="tuning" type="range" min="88" max="108" step="0.05" value="93.4" aria-label="Radio frequency" aria-describedby="tutorial-copy"><div id="dial-guide" aria-hidden="true"><i data-lucide="chevron-left"></i><i data-lucide="chevron-right"></i></div><div class="dial-numbers" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div></div>
+    <div class="lock-track"><span id="lock-fill"></span></div>
+  </section>
+  </div>
+  <div id="notice" aria-live="polite" aria-hidden="true"><span>01 / STANLY HARDWARE</span><strong>SIGNAL LOST</strong><small>CONNECTION TERMINATED AT SOURCE</small></div>
+  <section id="ending" hidden>
+    <p class="eyebrow">END OF TRANSMISSION / 01</p>
+    <h2>Coming<br>soon.</h2>
+    <div class="ending-links">
+      <a class="command" href="https://discord.com/invite/NJqwKWfw8" target="_blank" rel="noopener noreferrer">Stay in the loop <i data-lucide="arrow-up-right"></i></a>
+      <a class="command token-link" href="https://pump.fun/coin/FMTG5DSNYSS6Wv6d6bWG8MnK9ncdgVnkUFRj3ksdpump" target="_blank" rel="noopener noreferrer">Buy $albemarle <i data-lucide="arrow-up-right"></i></a>
+    </div>
+    <button id="replay" class="text-link"><i data-lucide="rotate-ccw"></i> Go back</button>
+  </section>
+  <footer>
+    <span>ALBEMARLE / 001</span>
+    <div class="social-links">
+      <a href="https://x.com/Albemarle_City" target="_blank" rel="noopener noreferrer" aria-label="Albemarle on X">X <i data-lucide="arrow-up-right"></i></a>
+      <a href="https://t.me/AlbemarlePortal" target="_blank" rel="noopener noreferrer" aria-label="Albemarle on Telegram">Telegram <i data-lucide="arrow-up-right"></i></a>
+    </div>
+    <span id="coordinates">35.3501° N / 80.2001° W</span><button id="motion" class="icon" aria-label="Reduce motion" title="Reduce motion" aria-pressed="false"><i data-lucide="waves"></i></button>
+  </footer>
+  <dialog id="about"><button id="info-close" class="icon" aria-label="Close" title="Close"><i data-lucide="x"></i></button><p class="eyebrow">WELCOME TO ALBEMARLE</p><h2>Small town.<br>Strange company.</h2><p>An independent game set in Albemarle, North Carolina. Ordinary mornings, questionable decisions, and things behind closed doors.</p><a class="command" href="https://discord.com/invite/NJqwKWfw8" target="_blank" rel="noopener noreferrer">Join the community<i data-lucide="arrow-up-right"></i></a><div class="contract"><span>$albemarle / SOLANA</span><code>FMTG5DSNYSS6Wv6d6bWG8MnK9ncdgVnkUFRj3ksdpump</code><button id="copy" class="icon" aria-label="Copy token address" title="Copy token address"><i data-lucide="copy"></i></button><output id="copy-status" role="status"></output></div></dialog>
+  <div id="error" hidden role="alert"><h2>The signal is down.</h2><p>This scene needs WebGL. Try reloading or opening it in another browser.</p><button id="retry" class="command">Reconnect <i data-lucide="rotate-ccw"></i></button><a href="https://discord.com/invite/NJqwKWfw8">Visit the community</a></div>
+  <noscript>Albemarle: an independent game in development. Enable JavaScript to follow the signal, or <a href="https://discord.com/invite/NJqwKWfw8">join the community</a>.</noscript>
+</body>
+</html>

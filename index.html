@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- 'out' or 'soon': scripts/build-site-release.mjs --nights soon publishes the front door
+       before the game (owner, 2026-12-12): Albemarle Nights shows COMING SOON and its trailer,
+       and the game itself is not in the release -->
+  <meta name="albemarle-nights" content="soon">
+  <title>Albemarle: The Game</title>
+  <meta name="description" content="Games set in the real Albemarle, North Carolina. Albemarle Nights is coming soon.">
+  <!-- link previews (Telegram, X, Discord): https://albemarle.online becomes the site's address at
+       build time (race.vite.config.js, scripts/build-site-release.mjs --origin) -->
+  <link rel="canonical" href="https://albemarle.online/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Albemarle: The Game">
+  <meta property="og:title" content="Albemarle: The Game">
+  <meta property="og:description" content="Games set in the real Albemarle, North Carolina. Albemarle Nights is coming soon.">
+  <meta property="og:url" content="https://albemarle.online/">
+  <meta property="og:image" content="https://albemarle.online/assets/site/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/site/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/site/apple-touch-icon.png">
+  <link rel="preload" href="/assets/race/ui/fonts/monoton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/race/ui/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/assets/site-D52OPkVf.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/track-D-3PiLFv.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-z7aXO9XO.css">
+</head>
+<body class="fd-intro">
+  <!-- The public front door. It replaces the Story/Battle screen for the site only: the
+       game's own mode menu (src/mainmenu.js) is left as it is. The sign-on ident plays on
+       a dark stage, the sign settles at the top, then the three banners come in over the
+       attract reel: one game out (Albemarle Nights), two coming soon. -->
+  <!-- no src here: front-door.js picks the 720p or 480p encode (or none on Save-Data) -->
+  <video id="fd-video" muted loop playsinline preload="auto" poster="/assets/site/attract-poster.jpg"></video>
+  <div id="fd-shade" aria-hidden="true"></div>
+  <div id="fd-dark" aria-hidden="true"></div>
+  <div id="fd">
+    <header id="fd-top">
+      <span><strong>ALBEMARLE, NORTH CAROLINA</strong></span>
+      <span>$ALBEMARLE</span>
+    </header>
+
+    <h1 id="fd-mark" aria-label="Albemarle: The Game">
+      <svg id="mm-badge" viewBox="0 0 560 336" role="img">
+        <defs>
+          <filter id="mmg-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <!-- Dimmers on both halos, owner's ear: the tubes were shouting.
+                 The wide bloom carries half its light, the tight one seventy
+                 percent — a working sign, not a searchlight. -->
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b1r"/>
+            <feColorMatrix in="b1r" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .7 0" result="b1"/>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b2r"/>
+            <feColorMatrix in="b2r" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .5 0" result="b2"/>
+            <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- The sign-on IDENT, owner-storyboarded: the word tapes itself in
+             letter by letter, the tower leans in from the left, bends at the
+             base to hook the L, twirls the whole word one full turn around its
+             grip like a rifle drill, and shoulders it with a recoil into the
+             final lockup. Groups are jointed for it: the tower pivots at its
+             base, the head at the neck, the word at the grip point (the L's
+             bar, x 126.7 measured). prefers-reduced-motion skips to the pose. -->
+        <g filter="url(#mmg-glow)">
+          <g id="mmb-tower">
+            <g id="mmb-head">
+              <path id="mmb-antL" d="M118.7 30 L118.7 4" stroke="#ddd6c2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path id="mmb-antR" d="M135.7 32 L135.7 14" stroke="#ddd6c2" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <ellipse cx="126.7" cy="87" rx="66" ry="61" fill="#ddd6c2"/>
+            </g>
+            <path d="M115.1 226 Q114.8 280 114.5 334 L138.9 334 Q138.6 280 139.3 226 Z" fill="#ddd6c2"/>
+            <path id="mmb-plug" d="M117.4 112 Q116.2 186 115.3 228 L139.1 228 Q138.2 186 137.0 112 Z" fill="#ddd6c2"/>
+          </g>
+          <g id="mmb-word" font-family="'AlbBadge2', 'Arial Rounded MT Bold', Helvetica, sans-serif" font-size="70" fill="#41697a">
+            <!-- The letters appear by the WATER PEN — built at runtime by the
+                 ident below: a per-letter mask holds a round brush that draws
+                 each glyph along its measured limbs, with a bead of water
+                 riding the line. Nothing extra lives in the markup at rest. -->
+            <g id="mmb-faces">
+            <text class="mmb-l" x="83.5" y="212" text-anchor="middle">A</text>
+            <text class="mmb-l" x="139.4" y="212" text-anchor="middle">L</text>
+            <text class="mmb-l" x="192.8" y="212" text-anchor="middle">B</text>
+            <text class="mmb-l" x="249.7" y="212" text-anchor="middle">E</text>
+            <text class="mmb-l" x="308.6" y="212" text-anchor="middle">M</text>
+            <text class="mmb-l" x="375.7" y="212" text-anchor="middle">A</text>
+            <text class="mmb-l" x="440.0" y="212" text-anchor="middle">R</text>
+            <text class="mmb-l" x="492.7" y="212" text-anchor="middle">L</text>
+            <text class="mmb-l" x="540.6" y="212" text-anchor="middle">E</text>
+            </g>
+          </g>
+          <text id="mmb-sub" x="155" y="249" text-anchor="start" font-family="'AlbBadge3', 'Arial Rounded MT Bold', Helvetica, sans-serif" font-size="20" fill="#bfe9f4" letter-spacing="12">THE GAME</text>
+          <circle id="mmb-flash" cx="126.7" cy="190" r="60" fill="#fff" opacity="0"/>
+          <circle id="mmb-pop" cx="258" cy="242" r="46" fill="none" stroke="#bfe9f4" stroke-width="3" opacity="0"/>
+        </g>
+      </svg>
+    </h1>
+
+    <main id="fd-cards" aria-label="Choose a game">
+      <a class="fd-card fd-hero" id="fd-nights" href="/race.html" data-live>
+        <img src="/assets/site/albemarle-nights.jpg" alt="" width="1800" height="700" fetchpriority="high">
+        <span class="fd-shade"></span>
+        <span class="fd-body">
+          <span class="fd-chip fd-chip-live">OUT NOW</span>
+          <span class="fd-title fd-title-nights">ALBEMARLE<br>NIGHTS</span>
+          <span class="fd-desc">Street racing after dark on the real roads of Albemarle. Three laps against the Yacht Club. Online for $ALBEMARLE holders.</span>
+          <span class="fd-cta">PLAY NOW <span aria-hidden="true">&#9654;</span></span>
+        </span>
+      </a>
+
+      <a class="fd-card" id="fd-kin" data-teaser>
+        <img src="/assets/site/kin-adventures.jpg" alt="" width="1800" height="600" loading="lazy">
+        <span class="fd-shade"></span>
+        <span class="fd-body">
+          <span class="fd-chip">COMING SOON</span>
+          <span class="fd-title fd-title-kin">KIN'S<br>ADVENTURES</span>
+          <span class="fd-desc">Live the Albemarle Dream.</span>
+          <span class="fd-cta">WATCH THE TEASER <span aria-hidden="true">&#9654;</span></span>
+        </span>
+      </a>
+
+      <div class="fd-card fd-soon" id="fd-battle" tabindex="0" role="link" aria-disabled="true">
+        <img src="/assets/site/battle-mode.jpg" alt="" width="1800" height="760" loading="lazy">
+        <span class="fd-shade"></span>
+        <span class="fd-body">
+          <span class="fd-chip">COMING SOON</span>
+          <span class="fd-title fd-title-battle">WATERWORKS<br>BATTLE</span>
+          <span class="fd-desc">Hunt or Be Hunted.</span>
+          <span class="fd-cta fd-cta-off">NOT YET</span>
+        </span>
+      </div>
+    </main>
+
+    <!-- This week's Albemarle Nights challenge (server/leaderboard.mjs); stays hidden when
+         the race server does not answer. Opens the game on its leaderboard. -->
+    <a id="fd-challenge" href="/race.html?board=weekly" hidden>
+      <span class="fd-ch-chip">WEEKLY CHALLENGE</span>
+      <span class="fd-ch-what"></span>
+      <span class="fd-ch-lead"></span>
+      <span class="fd-ch-cta">LEADERBOARD <span aria-hidden="true">&#9654;</span></span>
+    </a>
+
+    <!-- The community links that lived on the After Hours teaser when it was the domain
+         root (owner, 2026-12-07: "move the trailer's links to the homepage"). Same
+         destinations as the teaser; the teaser keeps its own. -->
+    <section id="fd-links" aria-label="Community">
+      <div class="fd-links-main">
+        <a class="fd-link" href="https://discord.com/invite/NJqwKWfw8" target="_blank" rel="noopener noreferrer" data-out="discord">JOIN THE TOWN <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="fd-link fd-link-buy" href="https://pump.fun/coin/FMTG5DSNYSS6Wv6d6bWG8MnK9ncdgVnkUFRj3ksdpump" target="_blank" rel="noopener noreferrer" data-out="buy">BUY $ALBEMARLE <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="fd-link fd-link-plain" href="https://x.com/Albemarle_City" target="_blank" rel="noopener noreferrer" aria-label="Albemarle on X" data-out="x">X <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="fd-link fd-link-plain" href="https://t.me/AlbemarlePortal" target="_blank" rel="noopener noreferrer" aria-label="Albemarle on Telegram" data-out="telegram">TELEGRAM <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div class="fd-contract">
+        <span>$ALBEMARLE / SOLANA</span>
+        <code id="fd-ca">FMTG5DSNYSS6Wv6d6bWG8MnK9ncdgVnkUFRj3ksdpump</code>
+        <button id="fd-copy" type="button" aria-label="Copy token address">COPY</button>
+        <output id="fd-copy-status" role="status"></output>
+      </div>
+    </section>
+
+    <footer id="fd-foot">A town of 16,000 people and one water tower.<span class="fd-legal">A fan-made game set in Albemarle, North Carolina. Not affiliated with the City of Albemarle, Stanly County or Albemarle Corporation.</span></footer>
+  </div>
+  <!-- Albemarle Nights' trailer (After Dark), opened by its banner while the game is coming
+       soon. A 5 Mbps web encode of the 1080p60 master, loaded only when opened. -->
+  <dialog id="fd-trailer" aria-label="Albemarle Nights trailer">
+    <video id="fd-trailer-video" controls playsinline preload="none" poster="/assets/site/nights-trailer.jpg" width="1920" height="1080"></video>
+    <button id="fd-trailer-close" type="button" aria-label="Close the trailer">CLOSE <span aria-hidden="true">&#10005;</span></button>
+  </dialog>
+  <div id="fd-scan" aria-hidden="true"></div>
+  <button id="fd-skip" type="button">SKIP <span aria-hidden="true">&#9654;&#9654;</span></button>
+</body>
+</html>

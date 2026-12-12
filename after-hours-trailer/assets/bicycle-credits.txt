@@ -1,0 +1,15 @@
+ALBEMARLE WEBSITE - ASSET CREDITS
+
+Bike by Poly by Google (CC BY 3.0), via Poly Pizza.
+https://poly.pizza/m/edNZoeH3lVP
+https://creativecommons.org/licenses/by/3.0/
+Optimized for the game: texture reduced to 256px WebP; displayed at a different scale.
+
+Night sky: ESO/S. Brunier (CC BY 4.0).
+"The Milky Way panorama"
+https://www.eso.org/public/images/eso0932a/
+https://creativecommons.org/licenses/by/4.0/
+Resized from the original; exposure and orientation adjusted in the 3D scene.
+
+Bungee typeface: David Jonathan Ross, SIL Open Font License 1.1.
+Full license: /assets/bungee-license.txt

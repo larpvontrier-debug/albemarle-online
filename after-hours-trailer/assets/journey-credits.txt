@@ -1,0 +1,15 @@
+ALBEMARLE / MAIN STREET JOURNEY
+
+Main Street geometry, storefronts, signs, terrain, Kin, and the cycling
+animation are exported directly from the Albemarle game (town seed 828).
+Street and building positions are retained from the game world.
+
+The website samples a continuous bicycle route through that original scene.
+The night lighting and tracking camera are composed for the website.
+This is an interactive presentation, not the full playable game.
+
+The cycling animation is baked from the same createCycleRider rig used
+by the game and the loading film, including pedal and foot placement.
+
+Additional bicycle model attribution: /assets/bicycle-credits.txt
+Site typography: Bungee (SIL Open Font License).
